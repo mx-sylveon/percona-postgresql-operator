@@ -14305,6 +14305,17 @@ spec:
                     additionalProperties:
                       type: string
                     type: object
+                  externalTrafficPolicy:
+                    description: |-
+                      ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+                      and LoadBalancer IPs.
+                    type: string
+                  internalTrafficPolicy:
+                    description: |-
+                      ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on the ClusterIP.
+                    type: string
                   labels:
                     additionalProperties:
                       type: string
@@ -14349,6 +14360,17 @@ spec:
                     additionalProperties:
                       type: string
                     type: object
+                  externalTrafficPolicy:
+                    description: |-
+                      ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+                      and LoadBalancer IPs.
+                    type: string
+                  internalTrafficPolicy:
+                    description: |-
+                      ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on the ClusterIP.
+                    type: string
                   labels:
                     additionalProperties:
                       type: string
@@ -24882,6 +24904,17 @@ spec:
                             additionalProperties:
                               type: string
                             type: object
+                          externalTrafficPolicy:
+                            description: |-
+                              ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+                              receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+                              and LoadBalancer IPs.
+                            type: string
+                          internalTrafficPolicy:
+                            description: |-
+                              ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+                              receive on the ClusterIP.
+                            type: string
                           labels:
                             additionalProperties:
                               type: string
