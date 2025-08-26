@@ -2,7 +2,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.16.5
+    controller-gen.kubebuilder.io/version: v0.17.2
   name: perconapgbackups.pgv2.percona.com
 spec:
   group: pgv2.percona.com
@@ -408,7 +408,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.16.5
+    controller-gen.kubebuilder.io/version: v0.17.2
   name: perconapgclusters.pgv2.percona.com
 spec:
   group: pgv2.percona.com
@@ -10592,6 +10592,17 @@ spec:
                     additionalProperties:
                       type: string
                     type: object
+                  externalTrafficPolicy:
+                    description: |-
+                      ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+                      and LoadBalancer IPs.
+                    type: string
+                  internalTrafficPolicy:
+                    description: |-
+                      ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on the ClusterIP.
+                    type: string
                   labels:
                     additionalProperties:
                       type: string
@@ -10636,6 +10647,17 @@ spec:
                     additionalProperties:
                       type: string
                     type: object
+                  externalTrafficPolicy:
+                    description: |-
+                      ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+                      and LoadBalancer IPs.
+                    type: string
+                  internalTrafficPolicy:
+                    description: |-
+                      ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+                      receive on the ClusterIP.
+                    type: string
                   labels:
                     additionalProperties:
                       type: string
@@ -19013,6 +19035,17 @@ spec:
                             additionalProperties:
                               type: string
                             type: object
+                          externalTrafficPolicy:
+                            description: |-
+                              ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+                              receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+                              and LoadBalancer IPs.
+                            type: string
+                          internalTrafficPolicy:
+                            description: |-
+                              ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+                              receive on the ClusterIP.
+                            type: string
                           labels:
                             additionalProperties:
                               type: string
@@ -21810,7 +21843,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.16.5
+    controller-gen.kubebuilder.io/version: v0.17.2
   name: perconapgrestores.pgv2.percona.com
 spec:
   group: pgv2.percona.com
@@ -21908,7 +21941,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.16.5
+    controller-gen.kubebuilder.io/version: v0.17.2
   name: perconapgupgrades.pgv2.percona.com
 spec:
   group: pgv2.percona.com
