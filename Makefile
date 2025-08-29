@@ -376,12 +376,36 @@ release-postgres-operator-image-labels:
 ##@ Percona
 
 # Default values if not already set
+ifeq (undefined,$(origin REGISTRY_NAME))
+  $(info REGISTRY_NAME is not set)
+else ifeq (undefined,$(origin IMAGE))
+  $(info IMAGE is not set)
+else
+  IMAGE := $(REGISTRY_NAME)/$(IMAGE)
+  $(info Combined IMAGE: $(IMAGE))
+endif
+
 NAME ?= percona-postgresql-operator
 VERSION ?= $(shell git rev-parse --abbrev-ref HEAD | sed -e 's^/^-^g; s^[.]^-^g;' | tr '[:upper:]' '[:lower:]')
 ROOT_REPO ?= ${PWD}
 IMAGE_TAG_BASE ?= perconalab/$(NAME)
 IMAGE ?= $(IMAGE_TAG_BASE):$(VERSION)
 PGO_VERSION ?= $(shell git describe --tags)
+REGISTRY_NAME ?= docker.io
+REGISTRY_NAME_FULL = $(REGISTRY_NAME)/
+
+generate:
+ifneq (,$(filter percona/% perconalab/%,$(IMAGE)))
+  ifeq (,$(findstring docker.io/,$(IMAGE)))
+    IMAGE := $(REGISTRY_NAME_FULL)$(IMAGE)
+    $(info Updated IMAGE to: $(IMAGE))
+  else
+    $(info IMAGE already qualified: $(IMAGE))
+  endif
+else
+  $(info Skipping: IMAGE does not match percona/perconalab)
+endif
+$(info $(IMAGE))
 
 KUSTOMIZE = $(shell pwd)/bin/kustomize
 kustomize: ## Download kustomize locally if necessary.
