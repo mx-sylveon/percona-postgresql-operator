@@ -77,3 +77,8 @@ We have a public roadmap which can be found [here](https://github.com/orgs/perco
 If you find a bug in Percona Docker Images or in one of the related projects, please submit a report to that project's [JIRA](https://jira.percona.com/browse/K8SPG) issue tracker or [create a GitHub issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue#creating-an-issue-from-a-repository) in this repository. 
 
 Learn more about submitting bugs, new features ideas and improvements in the [Contribution Guide](CONTRIBUTING.md).
+
+## Moxie Fork
+
+The [Service traffic-policy customization](docs/moxie-service-traffic-policies.md)
+documents the local API contract, provenance, regeneration, and focused checks.

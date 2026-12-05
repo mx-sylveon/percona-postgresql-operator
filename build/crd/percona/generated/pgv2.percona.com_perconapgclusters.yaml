@@ -6367,6 +6367,16 @@ spec:
                     additionalProperties:
                       type: string
                     type: object
+                  externalTrafficPolicy:
+                    enum:
+                    - Cluster
+                    - Local
+                    type: string
+                  internalTrafficPolicy:
+                    enum:
+                    - Cluster
+                    - Local
+                    type: string
                   labels:
                     additionalProperties:
                       type: string
@@ -6394,6 +6404,16 @@ spec:
                     additionalProperties:
                       type: string
                     type: object
+                  externalTrafficPolicy:
+                    enum:
+                    - Cluster
+                    - Local
+                    type: string
+                  internalTrafficPolicy:
+                    enum:
+                    - Cluster
+                    - Local
+                    type: string
                   labels:
                     additionalProperties:
                       type: string
@@ -13236,6 +13256,16 @@ spec:
                           additionalProperties:
                             type: string
                           type: object
+                        externalTrafficPolicy:
+                          enum:
+                          - Cluster
+                          - Local
+                          type: string
+                        internalTrafficPolicy:
+                          enum:
+                          - Cluster
+                          - Local
+                          type: string
                         labels:
                           additionalProperties:
                             type: string
@@ -14633,6 +14663,16 @@ spec:
                             additionalProperties:
                               type: string
                             type: object
+                          externalTrafficPolicy:
+                            enum:
+                            - Cluster
+                            - Local
+                            type: string
+                          internalTrafficPolicy:
+                            enum:
+                            - Cluster
+                            - Local
+                            type: string
                           labels:
                             additionalProperties:
                               type: string

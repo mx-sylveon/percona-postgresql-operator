@@ -1506,9 +1506,16 @@ func (r *PGClusterReconciler) reconcileLogicalReplicaService(
 			Protocol:   corev1.ProtocolTCP,
 		}}
 
+		// Clear previously explicit policies when exposure returns to defaults.
+		svc.Spec.InternalTrafficPolicy = nil
+		svc.Spec.ExternalTrafficPolicy = ""
 		if spec.Expose != nil {
 			svc.Spec.Type = corev1.ServiceType(spec.Expose.Type)
 			svc.Spec.LoadBalancerSourceRanges = spec.Expose.LoadBalancerSourceRanges
+			svc.Spec.InternalTrafficPolicy = spec.Expose.InternalTrafficPolicy
+			if spec.Expose.ExternalTrafficPolicy != nil {
+				svc.Spec.ExternalTrafficPolicy = *spec.Expose.ExternalTrafficPolicy
+			}
 			if len(spec.Expose.Annotations) > 0 {
 				initialize.Annotations(svc)
 				maps.Copy(svc.Annotations, spec.Expose.Annotations)
