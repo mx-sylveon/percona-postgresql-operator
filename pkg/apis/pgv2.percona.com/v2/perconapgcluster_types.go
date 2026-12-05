@@ -1113,6 +1113,19 @@ type ServiceExpose struct {
 	// This field will be ignored if the cloud-provider does not support the feature.
 	// +optional
 	LoadBalancerSourceRanges []string `json:"loadBalancerSourceRanges,omitempty"`
+
+	// ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+	// receive on the ClusterIP.
+	// +optional
+	// +kubebuilder:validation:Enum={Cluster,Local}
+	InternalTrafficPolicy *corev1.ServiceInternalTrafficPolicyType `json:"internalTrafficPolicy,omitempty"`
+
+	// ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+	// receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+	// and LoadBalancer IPs).
+	// +optional
+	// +kubebuilder:validation:Enum={Cluster,Local}
+	ExternalTrafficPolicy *corev1.ServiceExternalTrafficPolicyType `json:"externalTrafficPolicy,omitempty"`
 }
 
 func (s *ServiceExpose) ToCrunchy(version string) *crunchyv1beta1.ServiceSpec {
@@ -1128,6 +1141,8 @@ func (s *ServiceExpose) ToCrunchy(version string) *crunchyv1beta1.ServiceSpec {
 		NodePort:                 s.NodePort,
 		Type:                     s.Type,
 		LoadBalancerSourceRanges: s.LoadBalancerSourceRanges,
+		InternalTrafficPolicy:    s.InternalTrafficPolicy,
+		ExternalTrafficPolicy:    s.ExternalTrafficPolicy,
 	}
 
 	currVersion, err := gover.NewVersion(version)
